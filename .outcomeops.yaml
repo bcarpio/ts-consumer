@@ -1,0 +1,12 @@
+version: "1.0"
+code_generation:
+  backend: "typescript"
+  source_roots: ["src"]
+project_context: |
+  ts-consumer is the CONSUMER repo in the TypeScript cross-repo test pair
+  (producer = ts-shared). src/service.ts and src/runner.ts import "ts-shared/mathx"
+  and call add / multiply across the repo boundary (ADR-056 §7).
+ingestion:
+  symbol_graph:
+    enabled: true
+    languages: ["typescript"]
